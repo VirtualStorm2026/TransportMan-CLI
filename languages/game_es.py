@@ -113,6 +113,7 @@ def play():
     
     # Save/Current game data
     money = 0
+    debugAddMoney=0
     busesS = 0
     busesM = 0
     busesL = 0
@@ -146,6 +147,7 @@ def play():
     
     # Selection system variables
     seleccion = 0
+    debugMenuSeleccion=0
     currentDiff = diffList.get(seleccion)
     initialTurns = diffTurnList.get(seleccion)
     
@@ -639,7 +641,7 @@ def play():
         
         print("2. Catalogo")
         
-        print("3. Pruebas")
+        print("3. Pruebas (DEBUG Necesario)")
     
         print("4. Guardar y salir")
         
@@ -704,7 +706,24 @@ def play():
                 pass
             else:
                 pass
-            
+
+        elif continueOption == 3:
+            clear_screen()
+            if isDebugEnabled==False:
+                print("No tienes activado el modo DEBUG. Activa el modo DEBUG para utilizar este menu.")
+                exitKey(should_exit=0)
+                pass
+            else:
+                print("MENU DE PRUEBAS: MODO DEBUG")
+                print("")
+                print("1. Añadir dinero")
+                print("")
+                print("2. Salir")
+                debugMenuSeleccion=int(input(">").strip())
+                if debugMenuSeleccion==1:
+                    debugAddMoney=int(input("Cantidad a ingresar: ").strip())
+                    money=money+debugAddMoney
+                    exitKey(should_exit=0)
     
         elif continueOption == 4:
             clear_screen()
