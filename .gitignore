@@ -1,8 +1,13 @@
+__pycache__/
+.env
 .venv/
-dist/
-compiled/
-testing/
+.vscode/
+*.py[cod]
 build/
+CHANGELOG.md
+compiled/
+dist/
 highscores.json
 save.json
-CHANGELOG.md
+testing/
+venv/
