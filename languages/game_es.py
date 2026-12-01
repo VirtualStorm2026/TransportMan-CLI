@@ -140,7 +140,7 @@ def play():
         3: 20,
         4: 0
     }
-    versionIndex=2
+    versionIndex=3
     storedVersionIndex=0
     saveData = {}
     loadedSaveData = {}
@@ -153,16 +153,17 @@ def play():
     
     # Debug stuff
     debugNames = {
-        "rvldev-08",
-        "magician",
-        "anotherUser",
-        "insider018",
-        "checkin",
-        "revealyoursecrets"
+        "rvldev-09",
+        "witch",
+        "DeathPACT",
+        "insider019",
+        "game.hello",
+        "revealyourhandsomecarts"
     }
 
     env_savedDefaultLanguage=config.DEFAULT_LANGUAGE
     env_debugIsEnabled=config.ENABLE_DEBUG
+    env_ultraDebug=config.ENABLE_UDEBUG
     isDebugEnabled = False
     
     # Loops and functions
@@ -255,7 +256,7 @@ def play():
     # High Score saving logic
     
     if doSave == "y":
-        if isDebugEnabled==True:
+        if isDebugEnabled==True and env_ultraDebug==True:
             score=int(input("DEBUG: Type score to save: "))
         print("Guardando...")
         time.sleep(2)
@@ -307,7 +308,7 @@ def play():
                     with open("save.json", "w", encoding = "utf-8") as saveFile:
                         if isDebugEnabled == True:
                             print("DEBUG: save.json opened")
-                        if isDebugEnabled == True:
+                        if isDebugEnabled == True and env_ultraDebug==True:
                             try:
                                 money = int(input("DESARROLLADOR: Introduzca dinero. "))
                                 busesS = int(input("DESARROLLADOR: Introduzca cantidad de buses pequeños. "))
@@ -710,10 +711,19 @@ def play():
         elif continueOption == 3:
             clear_screen()
             if isDebugEnabled==False:
-                print("No tienes activado el modo DEBUG. Activa el modo DEBUG para utilizar este menu.")
+                print("No tienes activado el modo Debug. Activalo para usar este menu.")
                 exitKey(should_exit=0)
-                pass
-            else:
+                
+            elif isDebugEnabled==False and env_ultraDebug==True:
+            	print("Program has been tampered. It will now close.")
+            	exitKey()
+            	sys.exit()
+            	
+            elif isDebugEnabled==True and env_ultraDebug==False:
+            	print("Buen intento, eso no bastara. Una ultima llave has de encontrar y con eso el menu desbloquearas.")
+            	exitKey(should_exit=0)
+            	
+            elif isDebugEnabled==True and env_ultraDebug==True:
                 print("MENU DE PRUEBAS: MODO DEBUG")
                 print("")
                 print("1. Añadir dinero")
@@ -721,9 +731,8 @@ def play():
                 print("2. Salir")
                 debugMenuSeleccion=int(input(">").strip())
                 if debugMenuSeleccion==1:
-                    debugAddMoney=int(input("Cantidad a ingresar: ").strip())
-                    money=money+debugAddMoney
-                    exitKey(should_exit=0)
+                	debugAddMoney=int(input("Introduce cantidad: "))
+                	money+=debugAddMoney
     
         elif continueOption == 4:
             clear_screen()
