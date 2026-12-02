@@ -31,9 +31,10 @@ If you don't know how to use Git, follow these steps:
 3. Extract the content in a folder, and proceed with the compiling steps below.
 
 If you want to update the source code, redownload the source code and replace the old files with the new ones.
-This is not recommended for long-term use. We recommend instead using the standard method.
+**This is not recommended for long-term use. We recommend instead using the standard method.**
 
 # 🛠️ Compiling the code
+
 ## 🪟 Windows
 
 Follow these steps to compile:
@@ -58,7 +59,7 @@ Follow these steps to compile:
 Unfortunately, for Mac users, we cannot provide a detailed guide for the moment.
 
 # ⚙️ Configuration
-Since v0.1.9, you'll notice a `config.py` file. There'll be some configuration variables that you can use to enable certain features. Here we'll explain you the use of each one.
+Since v0.1.9, a configuration file (`config.py`) will come with the source code. It contains some configuration variables that you can use to enable/disable certain features. Here we'll explain you the use of each one.
 
 `REGISTERED_VERSION`: This stores the saved version of the game. Must match `version.txt`.
 
