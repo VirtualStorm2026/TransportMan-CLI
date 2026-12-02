@@ -27,9 +27,8 @@ It's very easy to make mods by your own. We only provide the basic steps to prep
 
 Your mod must match the following structure:
 
-`# Declare the dependencies needed for your game here.
+`Declare your dependencies here.`
 
-def play(): # This is where your main program will run. Add your main code here.
-`
+`def play(): # This is where your main program will run. Add your main code here.`
 
 The main script will search for the `play()` function and run it. Anything that's outside the `play()` function will not run. If it doesn't find `play()`, it will not run and the game will crash.
