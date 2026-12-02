@@ -4,12 +4,12 @@ Welcome to this quick guide where you can build your own executables. This comes
 
 **By now, we only provide instructions for Windows and Linux building. macOS will not have an official guide.**
 
-# Dependencies
+# 📦 Dependencies
 To compile the game, you will need:
 - Python 3 in its latest version
 - Pyinstaller
 
-# Getting the source code
+# 📲 Getting the source code
 
 ## Standard way
 
@@ -33,8 +33,8 @@ If you don't know how to use Git, follow these steps:
 If you want to update the source code, redownload the source code and replace the old files with the new ones.
 This is not recommended for long-term use. We recommend instead using the standard method.
 
-# Compiling the code
-## Windows
+# 🛠️ Compiling the code
+## 🪟 Windows
 
 Follow these steps to compile:
 1. Go inside the folder of the cloned repository.
@@ -44,7 +44,7 @@ Follow these steps to compile:
 5. Now compile the project using `pyinstaller --onefile manager.py`.
 5. Wait until the process finishes and then you'll be done. The result will be in the newly created `dist` folder.
 
-## Linux
+## 🐧 Linux
 
 Follow these steps to compile:
 1. Go inside the folder of the cloned repository.
@@ -54,10 +54,23 @@ Follow these steps to compile:
 4. Now compile the project using `pyinstaller --onefile --terminal manager.py`.
 5. Wait until the process finishes and then you'll be done. The result will be in the newly created `dist` folder.
 
-## macOS
+## 🍎 macOS
 Unfortunately, for Mac users, we cannot provide a detailed guide for the moment.
 
-# Troubleshooting
+# ⚙️ Configuration
+Since v0.1.9, you'll notice a `config.py` file. There'll be some configuration variables that you can use to enable certain features. Here we'll explain you the use of each one.
+
+`REGISTERED_VERSION`: This stores the saved version of the game. Must match `version.txt`.
+
+`ENABLE_DEBUG`: Enables basic debug features.
+
+`ENABLE_UDEBUG`: Enables advanced debugging features: Custom currency saving and variable modifications.
+
+`ENABLE_MODS`: Enables mod support. This by its own does nothing. You can get or make your mods, and follow the steps of [this](MODS.md) guide for a basic introduction.
+
+`COLORS`: There are some stored colors. These are unused, but you can use them in your mods.
+
+# 🔧 Troubleshooting
 This is a basic troubleshooting guide which covers some common errors that could happen.
 
 ## pyinstaller: command not found
