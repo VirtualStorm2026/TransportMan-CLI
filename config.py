@@ -1,7 +1,7 @@
 REGISTERED_VERSION="registeredVersion=v0.1.9-alpha" # Must match with version.txt
-ENABLE_DEBUG=False # Enable debug features
-ENABLE_UDEBUG=False
-DEFAULT_LANGUAGE=None # Options: None, "es", "en"
+ENABLE_DEBUG=False # Enable debug features. Default: False
+ENABLE_UDEBUG=False # Default: False
+DEFAULT_LANGUAGE=None # Options: None, "es", "en". Default: None
 ENABLE_MODS=False # Enable mod support (experimental, default: False)
 
 # Colors

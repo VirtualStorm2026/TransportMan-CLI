@@ -4,6 +4,7 @@ from languages import game_es
 
 if config.ENABLE_MODS==True:
 	try:
+		print("Mod detected. Loading...")
 		from mods import mod
 		mod.play()
 	except FileNotFoundError:
