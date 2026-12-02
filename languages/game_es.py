@@ -114,6 +114,9 @@ def play():
     # Save/Current game data
     money = 0
     debugAddMoney=0
+    maintenanceS=random.randint(600, 1200)
+    maintenanceM=0
+    maintenanceL=0
     busesS = 0
     busesM = 0
     busesL = 0

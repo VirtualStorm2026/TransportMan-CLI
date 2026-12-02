@@ -1,7 +1,18 @@
 import os
 import config
-from pathlib import Path
 from languages import game_es
+
+if config.ENABLE_MODS==True:
+	try:
+		from mods import mod
+		mod.play()
+	except FileNotFoundError:
+		pass
+	except FileExistsError:
+		pass
+	except Exception as e:
+		pass
+
 
 LANGUAGES={
     "es": game_es,
@@ -22,8 +33,11 @@ else:
     clear_screen()
     LANGUAGES[gameSelection].play()
 
+
+
 while True:
     clear_screen()
+    print("Mod support is disabled.")
     print("1. English (not implemented)")
     print("2. Español")
     print("")

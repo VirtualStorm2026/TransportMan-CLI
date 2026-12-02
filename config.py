@@ -1,7 +1,8 @@
-REGISTERED_VERSION="registeredVersion=v0.1.9-alpha"
-ENABLE_DEBUG=False
+REGISTERED_VERSION="registeredVersion=v0.1.9-alpha" # Must match with version.txt
+ENABLE_DEBUG=False # Enable debug features
 ENABLE_UDEBUG=False
 DEFAULT_LANGUAGE=None # Options: None, "es", "en"
+ENABLE_MODS=False # Enable mod support (experimental, default: False)
 
 # Colors
 RED="\033[31m"
