@@ -40,8 +40,11 @@ Currently, we are experimenting with compiled executables to make the game more 
 ## Development branch
 When the project reaches a stable 1.0 version, development builds will be moved to a separate branch, to avoid confusion and interference with the stable releases. However, pre-release versions will be kept in the main branch.
 
-# Building
+# ⚒️ Building
 We now offer a simple guide for Windows and Linux to build the game from the source code. You can do so following [this](BUILDING.md) guide.
+
+# 🎨 Mod support
+Starting v0.1.9-alpha, mod support will be added. To get started on installing/making mods, we offer a preliminary guide in how to do so [here](MODS.md).
 
 # Notes
 
