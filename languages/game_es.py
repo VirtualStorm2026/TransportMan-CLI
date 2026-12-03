@@ -10,6 +10,8 @@ import subprocess
 import random
 from pathlib import Path
 
+# Whole game cycle, including save/load system, main menu and main game loop, for spanish language. This is the main game file.
+
 def play():
     
     # Open terminal automatically on Linux systems
@@ -650,9 +652,11 @@ def play():
             
         print(f"TURNOS DISPONIBLES: {availableTurns}/{initialTurns}")
         
-        print(f"Saldo: {money}")
-        
         print(f"Ganancia hoy: {totalProfit}")
+
+        print(f"Mantenimiento hoy: {totalMaintenance}")
+
+        print(f"Saldo: {money}")
         
         print("")
         
@@ -714,15 +718,17 @@ def play():
                 exitKey(should_exit=0)
             elif buyMenuOption==2 and money<costoM:
                 print("No tienes suficiente dinero!")
+                exitKey(should_exit=0)
             elif buyMenuOption==3 and (money==costoL or money>=costoL):
                 money -= costoL
                 availableTurns-=1
                 busesL += 1
                 applyChanges=True
-                print("Has adquirido un bus mediano!")
+                print("Has adquirido un bus grande!")
                 exitKey(should_exit=0)
             elif buyMenuOption==3 and money<costoL:
                 print("No tienes suficiente dinero!")
+                exitKey(should_exit=0)
             elif buyMenuOption==4:
                 pass
             else:
@@ -733,11 +739,6 @@ def play():
             if isDebugEnabled==False:
                 print("No tienes activado el modo Debug. Activalo para usar este menu.")
                 exitKey(should_exit=0)
-                
-            elif isDebugEnabled==False and env_ultraDebug==True:
-                print("Program has been tampered. It will now close.")
-                exitKey()
-                sys.exit()
                 
             elif isDebugEnabled==True and env_ultraDebug==False:
                 print("Buen intento, eso no bastara. Una ultima llave has de encontrar y con eso el menu desbloquearas.")
