@@ -115,8 +115,9 @@ def play():
     money = 0
     debugAddMoney=0
     maintenanceS=random.randint(600, 1200)
-    maintenanceM=0
-    maintenanceL=0
+    maintenanceM=random.randint(1200, 3000)
+    maintenanceL=random.randint(3000, 6000)
+    maintennance=maintenanceS+maintenanceM+maintenanceL
     busesS = 0
     busesM = 0
     busesL = 0
@@ -209,10 +210,10 @@ def play():
     if name in debugNames and env_debugIsEnabled==True:
         password=str(input("CONTRASEÑA... ").strip())
         if password==env_password:
-        	isDebugEnabled=True
-        	print("DEBUG activado.")
+            isDebugEnabled=True
+            print("DEBUG activado.")
         else:
-        	pass
+            pass
     elif name in debugNames and env_debugIsEnabled==False:
         pass
     elif name not in debugNames and env_debugIsEnabled==True:
@@ -621,12 +622,22 @@ def play():
         profitL=random.randint(3600, 8400)*busesL
         
         totalProfit=profitS+profitM+profitL
+
+        maintenanceS=random.randint(600, 1200)*busesS
+
+        maintenanceM=random.randint(1200, 3000)*busesM
+
+        maintenanceL=random.randint(3000, 6000)*busesL
+
+        totalMaintenance=maintenanceS+maintenanceM+maintenanceL
         
         if applyChanges==True:
             money+=totalProfit
             applyChanges=False
         else:
             pass
+
+        money-=totalMaintenance
             
         print("MENU PRINCIPAL")
         
@@ -724,25 +735,42 @@ def play():
                 exitKey(should_exit=0)
                 
             elif isDebugEnabled==False and env_ultraDebug==True:
-            	print("Program has been tampered. It will now close.")
-            	exitKey()
-            	sys.exit()
-            	
+                print("Program has been tampered. It will now close.")
+                exitKey()
+                sys.exit()
+                
             elif isDebugEnabled==True and env_ultraDebug==False:
-            	print("Buen intento, eso no bastara. Una ultima llave has de encontrar y con eso el menu desbloquearas.")
-            	exitKey(should_exit=0)
-            	
+                print("Buen intento, eso no bastara. Una ultima llave has de encontrar y con eso el menu desbloquearas.")
+                exitKey(should_exit=0)
+                
             elif isDebugEnabled==True and env_ultraDebug==True:
                 print("MENU DE PRUEBAS: MODO DEBUG")
                 print("")
                 print("1. Añadir dinero")
                 print("")
-                print("2. Salir")
+                print("2. Añadir buses (pequeños)")
+                print("")
+                print("3. Añadir buses (medianos)")
+                print("")
+                print("4. Añadir buses (grandes)")
+                print("")
+                print("5. Salir")
                 debugMenuSeleccion=int(input(">").strip())
                 if debugMenuSeleccion==1:
-                	debugAddMoney=int(input("Introduce cantidad: "))
-                	money+=debugAddMoney
-    
+                    debugAddMoney=int(input("Introduce cantidad: "))
+                    money+=debugAddMoney
+                elif debugMenuSeleccion==2:
+                    debugAddBuses=int(input("Introduce cantidad de buses pequeños: "))
+                    busesS+=debugAddBuses
+                elif debugMenuSeleccion==3:
+                    debugAddBuses=int(input("Introduce cantidad de buses medianos: "))
+                    busesM+=debugAddBuses
+                elif debugMenuSeleccion==4:
+                    debugAddBuses=int(input("Introduce cantidad de buses grandes: "))
+                    busesL+=debugAddBuses
+                elif debugMenuSeleccion==5:
+                    pass
+
         elif continueOption == 4:
             clear_screen()
             makeSave = str(input("Estas seguro de que quieres salir? Y/N: ").lower())
