@@ -14,7 +14,6 @@ if config.ENABLE_MODS==True:
 	except Exception as e:
 		pass
 
-
 LANGUAGES={
     "es": game_es,
     "en": game_es
@@ -38,7 +37,7 @@ else:
 
 while True:
     clear_screen()
-    print("Mod support is disabled.")
+    print("Mod support is disabled, or not found.")
     print("1. English (not implemented)")
     print("2. Español")
     print("")

@@ -111,12 +111,11 @@ def play():
     score = 0
     all_scores = {}
     
-    # Save/Current game data
+    # Currency variables
     money = 0
     debugAddMoney=0
-    maintenanceS=random.randint(600, 1200)
-    maintenanceM=0
-    maintenanceL=0
+
+    # Bus variables
     busesS = 0
     busesM = 0
     busesL = 0
@@ -124,10 +123,15 @@ def play():
     costoS=2000
     costoM=5000
     costoL=10000
+    maintenanceS=random.randint(600, 1200)
+    maintenanceM=random.randint(1200, 3000)
+    maintenanceL=random.randint(3000, 6000)
     profitS=0
     profitM=0
     profitL=0
     totalProfit=0
+
+    # Main game variables
     availableTurns = 99
     diffList = {
         0: "none",
@@ -143,6 +147,8 @@ def play():
         3: 20,
         4: 0
     }
+
+    # Save data variables
     versionIndex=3
     storedVersionIndex=0
     saveData = {}
@@ -164,6 +170,7 @@ def play():
         "revealyourhandsomecarts"
     }
 
+    # Game environment variables
     env_savedDefaultLanguage=config.DEFAULT_LANGUAGE
     env_debugIsEnabled=config.ENABLE_DEBUG
     env_ultraDebug=config.ENABLE_UDEBUG
@@ -671,9 +678,12 @@ def play():
             exitKey(should_exit=0)
             
         elif continueOption == 2:
-            print("1. Bus pequeño (50 personas): $2000")
-            print("2. Bus mediano (80 personas): $5000")
-            print("3. Bus grande (100 personas): $10000")
+
+            # Shows bus catalog
+            print("CATALOGO DE BUSES")
+            print("1. Bus pequeño (50 personas): $2000, Mantenimiento: $600-$1200")
+            print("2. Bus mediano (80 personas): $5000, Mantenimiento: $1200-$3000")
+            print("3. Bus grande (100 personas): $10000, Mantenimiento: $3000-$6000")
             print("4. Atras")
             
             buyMenuOption=int(input("Selecciona una opcion:"))
@@ -702,7 +712,7 @@ def play():
                 availableTurns-=1
                 busesL += 1
                 applyChanges=True
-                print("Has adquirido un bus mediano!")
+                print("Has adquirido un bus grande!")
                 exitKey(should_exit=0)
             elif buyMenuOption==3 and money<costoL:
                 print("No tienes suficiente dinero!")
@@ -718,14 +728,14 @@ def play():
                 exitKey(should_exit=0)
                 
             elif isDebugEnabled==False and env_ultraDebug==True:
-            	print("Program has been tampered. It will now close.")
-            	exitKey()
-            	sys.exit()
-            	
+                print("Program has been tampered. It will now close.")
+                exitKey()
+                sys.exit()
+                
             elif isDebugEnabled==True and env_ultraDebug==False:
-            	print("Buen intento, eso no bastara. Una ultima llave has de encontrar y con eso el menu desbloquearas.")
-            	exitKey(should_exit=0)
-            	
+                print("Buen intento, eso no bastara. Una ultima llave has de encontrar y con eso el menu desbloquearas.")
+                exitKey(should_exit=0)
+                
             elif isDebugEnabled==True and env_ultraDebug==True:
                 print("MENU DE PRUEBAS: MODO DEBUG")
                 print("")
@@ -734,8 +744,8 @@ def play():
                 print("2. Salir")
                 debugMenuSeleccion=int(input(">").strip())
                 if debugMenuSeleccion==1:
-                	debugAddMoney=int(input("Introduce cantidad: "))
-                	money+=debugAddMoney
+                    debugAddMoney=int(input("Introduce cantidad: "))
+                    money+=debugAddMoney
     
         elif continueOption == 4:
             clear_screen()
