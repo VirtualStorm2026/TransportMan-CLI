@@ -119,7 +119,7 @@ def play():
     maintenanceS=random.randint(600, 1200)
     maintenanceM=random.randint(1200, 3000)
     maintenanceL=random.randint(3000, 6000)
-    maintennance=maintenanceS+maintenanceM+maintenanceL
+    totalMaintenance=maintenanceS+maintenanceM+maintenanceL
     busesS = 0
     busesM = 0
     busesL = 0

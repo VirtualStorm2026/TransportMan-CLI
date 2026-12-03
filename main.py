@@ -2,14 +2,13 @@ import os
 import config
 from languages import game_es
 
+modsDetected=False
+
 if config.ENABLE_MODS==True:
 	try:
-		print("Mod detected. Loading...")
 		from mods import mod
-		mod.play()
+		modsDetected=True
 	except FileNotFoundError:
-		pass
-	except FileExistsError:
 		pass
 	except Exception as e:
 		pass
@@ -37,10 +36,13 @@ else:
 
 while True:
     clear_screen()
-    print("Mod support is disabled, or not found.")
+    if modsDetected==True:
+    	print("Mods have been detected.")
     print("Select a language to play:")
     print("1. English (not implemented)")
     print("2. Español")
+    if modsDetected==True:
+    	print("3. Load mod")
     print("")
     gameSelection=int(input("Option: ").strip())
     
@@ -51,3 +53,13 @@ while True:
         clear_screen()
         game_es.play()
         break
+    elif gameSelection==3:
+    	clear_screen()
+    	print("Are you sure you want to load the mod? Please be sure that you got it from a trusted source and it's safe.")
+    	runMod=str(input("Run mod? Y/N: ").strip().lower())
+    	if runMod=="y":
+    		clear_screen()
+    		mod.play()
+    		break
+    	else:
+    		pass
