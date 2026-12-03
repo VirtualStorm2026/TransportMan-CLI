@@ -1,1 +1,1 @@
-registeredVersion=v0.1.9-alpha
+registeredVersion=v0.2.0a

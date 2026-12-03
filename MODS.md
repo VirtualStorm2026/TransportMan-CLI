@@ -1,21 +1,21 @@
-# Mods in the game
+# 🎨 Mods in the game
 Welcome to this guide where we'll teach you how mods work, how to install them and how to make mods for the game.
 **We are not responsible for any damage or harm that may occur when executing unofficial code.**
 **Mod support is featured and available since `v0.1.9-alpha`.**
 
-## Getting Started
+## 📝 Getting Started
 From the releases page, get the binary made for mods. It typically ends with `-modsupport`.
 Extract it wherever you like, and you'll be ready to set up mods.
 Keep in mind that every default language setting and main menu will be skipped, executing the mod directly.
 
-## Installing mods
+## ⬇️ Installing mods
 To install mods, you must get them from a trusted source. Once you get them, follow these steps:
 1. Go to your game folder.
 2. Make a new folder named `mods` (case-sensitive).
 3. Inside the mods folder, create a text file and rename it to `__init__.py`. Make sure there's no .txt at the end of the file.
 4. Move your mod (has to be named mod.py) inside the mods folder, and run the game.
 
-## Creating mods
+## 🛠️ Creating mods
 It's very easy to make mods by your own. We only provide the basic steps to prepare your mod project.
 
 1. Grab the source code of the game (explained in the building guide).
@@ -23,7 +23,7 @@ It's very easy to make mods by your own. We only provide the basic steps to prep
 3. Create a folder named `mods`, and create an empty file inside that same folder named `__init__.py`.
 4. Inside the `mods` folder, create another file named `mod.py`. This will be your mod file.
 
-## Basic structure
+## 🏗️ Basic structure
 
 Your mod must match the following structure:
 

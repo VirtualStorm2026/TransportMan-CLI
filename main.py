@@ -38,6 +38,7 @@ else:
 while True:
     clear_screen()
     print("Mod support is disabled, or not found.")
+    print("Select a language to play:")
     print("1. English (not implemented)")
     print("2. Español")
     print("")

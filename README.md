@@ -46,6 +46,12 @@ We now offer a simple guide for Windows and Linux to build the game from the sou
 # 🎨 Mod support
 Starting v0.1.9-alpha, mod support will be added. To get started on installing/making mods, we offer a preliminary guide in how to do so [here](MODS.md).
 
+# Debug features
+Starting v0.1.9-alpha, Debug features have been completely replaced by a new system. You must enable debug features by compiling the game using the building guide [here](BUILDING.md), and follow some steps:
+1. Enable debug features modifying `config.py`. You can either enable basic debug or UDebug.
+2. Get the password to enable debug features. This may vary depending on the version.
+3. Get a debug name to use and type it when prompted. Debug names may vary depending on the version, and you'll be done.
+
 # Notes
 
 Code optimization can be bad, big quantity of lines not being commented properly, and/or some stuff can break constantly.
