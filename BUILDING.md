@@ -1,8 +1,8 @@
 # 🔨 BUILDING THE SOURCE CODE
 
-Welcome to this quick guide where you can build your own executables. This comes handy if you make any mods that you want to share or compile for your platform.
+Welcome to this quick guide where you will learn how to compile the game from the source code.
 
-**By now, we only provide instructions for Windows and Linux building. macOS will not have an official guide.**
+**We only provide instructions for Windows and Linux building. macOS will not have an official guide.**
 
 # 📦 Dependencies
 To compile the game, you will need:
@@ -13,7 +13,7 @@ To compile the game, you will need:
 
 ## Standard way
 
-To get the source code, ensure you have installed Git, it's up-to-date and it's inside PATH. You can download it from [here](www.git-scm.com).
+To get the source code, ensure you have installed Git, it's up-to-date and it's inside PATH. You can download it from [here](https://www.git-scm.com).
 
 Now follow these steps:
 
@@ -59,7 +59,7 @@ Follow these steps to compile:
 Unfortunately, for Mac users, we cannot provide a detailed guide for the moment.
 
 # ⚙️ Configuration
-Since v0.1.9, a configuration file (`config.py`) will come with the source code. It contains some configuration variables that you can use to enable/disable certain features. Here we'll explain you the use of each one.
+Since v0.1.9, a configuration file (`config.py`) will come with the source code. It contains configuration variables that you can use to enable/disable certain features. Here we'll explain you the use of each one.
 
 `REGISTERED_VERSION`: This stores the saved version of the game. Must match `version.txt`.
 
