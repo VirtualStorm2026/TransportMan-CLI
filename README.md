@@ -48,15 +48,10 @@ When the project reaches a complete and stable 1.0 version, development builds w
 We now offer a simple guide for Windows and Linux to build the game from the source code. You can do so following [this](docs/BUILDING.md) guide.
 
 # 🎨 Mod support
-Starting v0.1.9-alpha, mod support will be added. To get started on installing/making mods, please follow [this](docs/MODS.md) guide.
+Starting v0.1.9-alpha, mod support has been added. To get started on installing/making mods, please follow [this](docs/MODS.md) guide.
 
 # 🪲 Debug features
-Starting v0.1.9-alpha, debug features have been completely replaced by a new system. You must enable debug features by compiling the game using the building guide [here](docs/BUILDING.md), and follow some steps:
-1. Enable debug features modifying `config.py`. You can either enable basic debug or UDebug.
-2. In the same `config.py`, get the password to enable debug features. This may vary depending on the game version.
-3. Get a debug name to use and type it when prompted. Debug names may vary depending on the game version, and you'll be done.
-
-For details on what each mode does and how to enable it, see the [debugging guide](docs/DEBUGGING.md).
+Starting v0.1.9-alpha, debug features have been completely replaced by a new system. You must follow the [building guide](docs/BUILDING.md) and the [debugging guide](docs/DEBUGGING.md) to enable debug features.
 
 # 🗒️ Notes
 
@@ -64,9 +59,9 @@ Code optimization can be bad, big quantity of lines not being commented properly
 
 Currently, we are testing compiled Windows executables (`.exe`) and Linux binaries. These executables are not tested in depth, so if something goes wrong, please submit an issue and we'll look into it.
 
-Mod support is pretty basic, and it has not been tested in depth.
+Mod support has not been tested in depth.
 
-There can be constant changes in the source code due to the development stage. Please be sure to have the code up-to-date if building or running the game from the source code.
+There can be constant changes in the source code due to the development stage. Please be sure to have the code up-to-date.
 
 In case someone is asking, no, absolutely nothing of this project is made with AI.
 

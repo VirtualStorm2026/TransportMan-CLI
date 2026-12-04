@@ -1,5 +1,7 @@
 # Debug features
 
+**Since v0.1.9-alpha, debug features have been replaced by a new system, covered by this guide. v0.1.8-alpha and older builds are covered below. Please check first which version you are working with, checking version.txt.**
+
 ## Introduction
 
 TransportMan-CLI has two optional debug levels. Releases by default have debugging features by default, as they are disabled by default and are intended for development and testing, not regular gameplay. Debug options can display internal information and change game data, so use them carefully and keep a backup of your save files.
@@ -27,3 +29,26 @@ These controls can produce unusual game states or affect saved data. Use a dispo
 5. When prompted, enter the password configured by `PASSWORD` in `config.py`. Debug mode is enabled only when the name is recognized, `ENABLE_DEBUG` is `True`, and the password matches.
 
 The settings are read when the game starts. If you are using a compiled executable, rebuild it after changing `config.py`, following [the building guide](docs/BUILDING.md). When running from source, launch the game again for the updated settings to take effect.
+
+# Legacy Debug System (v0.1.8-alpha and older builds)
+
+v0.1.8-alpha and older builds use a legacy debug system. The legacy debug system only requires a valid debug name to enable debug features.
+
+## List of debug names
+
+Every version can have different valid debug names, and we compiled all into a list. Check your `version.txt` file to see which version you currently have, and pick a name depending on your version:
+
+## v0.1.8-alpha (last version with LDS)
+- `rvldev-08`
+- `insider08`
+- `checkin`
+
+## v0.1.7-alpha to development dev_0.1.1-alpha
+- `rvldev-03`
+- `businessman`
+- `managerdev`
+
+## Development Build v0.1-alpha
+- `RVLDEV`
+- `rvldev-02`
+- `System`
