@@ -1,11 +1,18 @@
+# SUPPORT THE PROJECT
+**If you are doing forks or mods, please support our project by giving us credit. Thanks!**
+
 # 🎨 Mods in the game
 Welcome to this guide where we'll teach you how mods work, how to install them and how to make mods for the game.
-**We are not responsible for any damage or harm that may occur when executing unofficial code.**
+**We are not responsible for any damage or harm that may occur when executing mods.**
+**PLEASE get your mods from a trusted source.**
 **Mod support is featured and available since `v0.1.9-alpha`.**
 
 ## 📝 Getting Started
 By now, you'll have to compile the game by yourself to enable mod support. We'll soon add pre-made binaries with mod support enabled by default.
-Keep in mind that the mod will run automatically, skipping the main menu and the game. This behaviour will be changed in v0.2.0a.
+**v0.1.9-alpha and below:**
+The mod will skip the main menu, loading directly.
+**v0.2.0a and above:**
+If a mod is detected, the mod option will be shown in the main menu or load directly. This behaviour can be changed modifying `LOAD_MOD_DIRECTLY`.
 
 ## ⬇️ Installing mods
 To install mods, you must get them from a trusted source. Once you get them, follow these steps:

@@ -17,6 +17,11 @@ LANGUAGES={
     "es": game_es,
     "en": game_en
 }
+if config.LOAD_MOD_DIRECTLY==True and modsDetected==True:
+    mod.play()
+else:
+    pass
+
 
 def clear_screen():
     if os.name == "nt":
@@ -31,8 +36,6 @@ if gameSelection not in LANGUAGES or gameSelection==None:
 else:
     clear_screen()
     LANGUAGES[gameSelection].play()
-
-
 
 while True:
     clear_screen()

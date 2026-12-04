@@ -16,7 +16,9 @@ To compile the game, you will need:
 
 ## Standard way
 
-To get the source code, ensure you have installed Git, it's up-to-date and it's inside PATH. You can download it from [here](https://www.git-scm.com).
+**Pre-requisites:**
+
+- Git installed and up-to-date (You can get it [here](https://www.git-scm.com))
 
 Now follow these steps:
 
@@ -39,7 +41,7 @@ If you don't know how to use Git, follow these steps:
 
 ## Standard way
 
-**⚠️ If you are modifying the game code, before updating please check first if there are any new updates using `git fetch`. Updating could overwrite your saved work.**
+**⚠️ If you are modifying the game code, before updating please check first if there are any new updates using `git fetch` and a backkup of your work. Updating could overwrite your saved work!**
 
 1. Go into the project folder, and open a terminal.
 2. Pull the updates using `git pull` and you'll be done.
@@ -47,7 +49,7 @@ If you don't know how to use Git, follow these steps:
 ## Beginners
 
 **This is not recommended for long-term use, mods and forks development. Instead, please use the standard way.**
-**⚠️ If you are modifying the game code, before updating please have a backup of your work. Updating could overwrite your saved work.**
+**⚠️ If you are modifying the game code, before updating please have a backup of your work. Updating could overwrite your saved work!**
 
 1. Go to the project page.
 2. Click on the green `Code` button and select `Download ZIP`.
@@ -90,7 +92,9 @@ Since v0.1.9, a configuration file (`config.py`) will come with the source code.
 
 `ENABLE_UDEBUG`: Enables advanced debugging features: Custom currency saving and variable modifications.
 
-`ENABLE_MODS`: Enables mod support. This by its own does nothing. You can get or make your mods, and follow the steps of [this](MODS.md) guide for a basic introduction.
+`ENABLE_MODS`: Enables mod support. This by its own does nothing. You can get or make your mods, and follow the steps of [this](docs/MODS.md) guide for a basic introduction.
+
+`LOAD_MOD_DIRECTLY`: If enabled, it will skip the main menu entirely and load the mod directly. **This is not recommended and should be used only for testing.** This by its own does nothing. You can get or make your mods, and follow the steps of [this](docs/MODS.md) guide for a basic introduction.
 
 `COLORS`: There are some stored colors. These are unused, but you can use them in your mods.
 

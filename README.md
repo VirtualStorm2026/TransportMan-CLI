@@ -42,19 +42,21 @@ To run the game, you will need these in order to play:
 Currently, we are experimenting with compiled executables to make the game more accessible for everyone. We are testing Windows executables and Linux binaries. macOS will not have official builds.
 
 ## 🛠️ Development branch
-When the project reaches a stable 1.0 version, development builds will be moved to a separate branch, to avoid confusion and interference with the stable releases
+When the project reaches a complete and stable 1.0 version, development builds will be moved to a separate branch, to avoid confusion and interference with the stable releases.
 
-# ⚒️ Building
-We now offer a simple guide for Windows and Linux to build the game from the source code. You can do so following [this](BUILDING.md) guide.
+# ⚒️ Building the game
+We now offer a simple guide for Windows and Linux to build the game from the source code. You can do so following [this](docs/BUILDING.md) guide.
 
 # 🎨 Mod support
-Starting v0.1.9-alpha, mod support will be added. To get started on installing/making mods, please follow [this](MODS.md) guide.
+Starting v0.1.9-alpha, mod support will be added. To get started on installing/making mods, please follow [this](docs/MODS.md) guide.
 
 # 🪲 Debug features
-Starting v0.1.9-alpha, debug features have been completely replaced by a new system. You must enable debug features by compiling the game using the building guide [here](BUILDING.md), and follow some steps:
+Starting v0.1.9-alpha, debug features have been completely replaced by a new system. You must enable debug features by compiling the game using the building guide [here](docs/BUILDING.md), and follow some steps:
 1. Enable debug features modifying `config.py`. You can either enable basic debug or UDebug.
 2. In the same `config.py`, get the password to enable debug features. This may vary depending on the game version.
 3. Get a debug name to use and type it when prompted. Debug names may vary depending on the game version, and you'll be done.
+
+For details on what each mode does and how to enable it, see the [debugging guide](docs/DEBUGGING.md).
 
 # 🗒️ Notes
 
