@@ -1,21 +1,21 @@
 import os
 import config
-from languages import game_es
+from languages import game_en, game_es
 
 modsDetected=False
 
 if config.ENABLE_MODS==True:
-	try:
-		from mods import mod
-		modsDetected=True
-	except FileNotFoundError:
-		pass
-	except Exception as e:
-		pass
+    try:
+        from mods import mod
+        modsDetected=True
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        pass
 
 LANGUAGES={
     "es": game_es,
-    "en": game_es
+    "en": game_en
 }
 
 def clear_screen():
@@ -37,29 +37,32 @@ else:
 while True:
     clear_screen()
     if modsDetected==True:
-    	print("Mods have been detected.")
+        print("Mods have been detected.")
     print("Select a language to play:")
-    print("1. English (not implemented)")
+    print("1. English")
     print("2. Español")
     if modsDetected==True:
-    	print("3. Load mod")
+        print("3. Load mod")
     print("")
     gameSelection=int(input("Option: ").strip())
     
     if gameSelection==1:
         clear_screen()
-        input("The english version has not been implemented yet.")
+        game_en.play()
+        break
     elif gameSelection==2:
         clear_screen()
         game_es.play()
         break
-    elif gameSelection==3:
-    	clear_screen()
-    	print("Are you sure you want to load the mod? Please be sure that you got it from a trusted source and it's safe.")
-    	runMod=str(input("Run mod? Y/N: ").strip().lower())
-    	if runMod=="y":
-    		clear_screen()
-    		mod.play()
-    		break
-    	else:
-    		pass
+    elif gameSelection==3 and modsDetected==True:
+        clear_screen()
+        print("Are you sure you want to load the mod? Please be sure that you got it from a trusted source and it's safe.")
+        runMod=str(input("Run mod? Y/N: ").strip().lower())
+        if runMod=="y":
+            clear_screen()
+            mod.play()
+            break
+        else:
+            pass
+    else:
+        pass

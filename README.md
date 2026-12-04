@@ -34,6 +34,7 @@ To run the game, you will need these in order to play:
 - Configuration options
 - Language selection
 - Economy functions
+- Mod support
 
 # 📃 Additional information
 
