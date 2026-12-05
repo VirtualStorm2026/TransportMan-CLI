@@ -42,29 +42,29 @@ To run the game, you will need these in order to play:
 Currently, we are experimenting with compiled executables to make the game more accessible for everyone. We are testing Windows executables and Linux binaries. macOS will not have official builds.
 
 ## 🛠️ Development branch
-When the project reaches a complete and stable 1.0 version, development builds will be moved to a separate branch, to avoid confusion and interference with the stable releases.
+Once the project reaches stable gameplay, development builds will be moved to a separate branch, to avoid confusion and interference with the stable releases.
 
 # ⚒️ Building the game
 We now offer a simple guide for Windows and Linux to build the game from the source code. You can do so following [this](docs/BUILDING.md) guide.
 
 # 🎨 Mod support
-Starting v0.1.9-alpha, mod support has been added. To get started on installing/making mods, please follow [this](docs/MODS.md) guide.
+Since v0.1.9-alpha, mod support has been added. To get started on installing or making mods, please follow [this](docs/MODS.md) guide.
 
 # 🪲 Debug features
 Since v0.1.9-alpha, debug features have been completely replaced by a new system. You must follow the [building guide](docs/BUILDING.md) and the [debugging guide](docs/DEBUGGING.md) if you want to enable debug features.
 
 ##  Legacy Debug System
-v0.1.8-alpha and older builds use the Legacy Debug System, which only requires a valid debug name to enable debug features. You can see the [debugging guide](docs/DEBUGGING.md) to check how this system works and find the debug names for your version.
+v0.1.8-alpha and older builds use the Legacy Debug System (LDS), a debug system which only requires a valid debug name to enable debug features. You can see the [debugging guide](docs/DEBUGGING.md) to check how this system works and find the debug names for your version.
 
 # 🗒️ Notes
 
-Code optimization can be bad, big quantity of lines not being commented properly, and some stuff can break constantly.
+Code could have bad optimization and not have much commentary.
 
-Currently, we are testing compiled Windows executables (`.exe`) and Linux binaries. These executables are not tested in depth, so if something goes wrong, please submit an issue and we'll look into it.
+Currently, we are testing compiled Windows executables (`.exe`) and Linux binaries. **These are not tested in depth**, so if something goes wrong, please submit an issue and we'll look into it.
 
-If you are interested in debug features, please remember that v0.1.9-alpha and newer versions use a completely new system for debugging, and v0.1.8-alpha and older builds use LDS.
+If you are interested in debug features, please remember that **v0.1.9-alpha and newer versions use a completely new system for debugging**, and v0.1.8-alpha and older builds use LDS.
 
-Mod support has not been tested in depth.
+**Mod support has not been tested in depth.**
 
 There can be constant changes in the source code due to the development stage. Please be sure to have the code up-to-date.
 
