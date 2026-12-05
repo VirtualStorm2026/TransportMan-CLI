@@ -6,6 +6,11 @@ ENABLE_MODS=False # Enable mod support (experimental, default: False). WARNING: 
 LOAD_MOD_DIRECTLY=False # Default: False. If set to True, the game will load the mod directly without asking for confirmation. WARNING: This may cause unexpected behavior and may break the game. Only enable this if you know what you're doing.
 PASSWORD="BUDG3TC4TS" # Password for debug features. Default for v0.2.0a: "BUDG3TC4TS". Insert password when prompted to access debug features.
 
+# Systems that the current version uses.
+
+DEBUG_SYSTEM="UDSv1" # Check the documentation to know more about this system.
+VERSION_SYSTEM="UVFv2" # Check the documentation to know more about this system.
+
 # Colors (unused)
 RED="\033[31m"
 GREEN="\033[32m"
