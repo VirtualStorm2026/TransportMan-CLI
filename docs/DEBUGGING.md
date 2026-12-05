@@ -1,18 +1,18 @@
-# Debug features
+# 🪲 Debug features
 
-**Since v0.1.9-alpha, debug features have been replaced by a new system, covered by this guide. v0.1.8-alpha and older builds are covered below. Please check first which version you are working with, checking version.txt.**
+**Since v0.1.9-alpha, debug features have been replaced by a new system, the Secure Debugging System, covered by this guide. v0.1.8-alpha and older builds are covered below. Please check first which version you are working with, checking version.txt.**
 
-## Introduction
+## 👋 Introduction
 
 TransportMan-CLI has two optional debug levels. Releases by default have debugging features by default, as they are disabled by default and are intended for development and testing, not regular gameplay. Debug options can display internal information and change game data, so use them carefully and keep a backup of your save files.
 
-## DEBUG
+## 🪲 DEBUG
 
 `ENABLE_DEBUG` turns on the basic debug mode. It displays diagnostic information while the game runs, including the selected player name, language, and difficulty, as well as messages related to reading and writing save and high-score files. When active, the game also marks the main menu with `DEBUG Mode: active`.
 
 This setting alone does not unlock the test tools. Selecting option 3 in the game menu while UDEBUG is off displays a message that the menu is still locked.
 
-## UDEBUG (ULTRA DEBUG)
+## 🐞 UDEBUG (ULTRA DEBUG)
 
 `ENABLE_UDEBUG` enables the advanced test tools, but it does not activate them by itself: `ENABLE_DEBUG` must also be enabled and the debug login must succeed.
 
@@ -20,7 +20,7 @@ UDEBUG unlocks the in-game test menu. It can add money or buses during a game. W
 
 These controls can produce unusual game states or affect saved data. Use a disposable save when testing.
 
-## How to enable debug mode
+## 📃 How to enable debug mode
 
 1. Get the game source code and open `config.py`.
 2. Set `ENABLE_DEBUG=True` to enable basic debug mode.
@@ -30,9 +30,9 @@ These controls can produce unusual game states or affect saved data. Use a dispo
 
 The settings are read when the game starts. If you are using a compiled executable, rebuild it after changing `config.py`, following [the building guide](docs/BUILDING.md). When running from source, launch the game again for the updated settings to take effect.
 
-# Legacy Debug System (v0.1.8-alpha and older builds)
+# ❌ Legacy Debug System (v0.1.8-alpha and older builds)
 
-v0.1.8-alpha and older builds use a legacy debug system. The legacy debug system only requires a valid debug name to enable debug features.
+The Legacy Debug System was a basic debugging system featured in v0.1.8-alpha and older builds, and it has been deprecated, replaced by the Secure Debugging System. The Legacy Debug System required valid debug names that could change depending on every version, and inserting valid debug names would enable debug features on the game. This system was deprecated for how basic it was.
 
 ## List of debug names
 
