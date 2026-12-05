@@ -1,6 +1,6 @@
 # 🪲 Debug features
 
-**Since v0.1.9-alpha, debug features have been replaced by a new system, the Secure Debugging System, covered by this guide. v0.1.8-alpha and older builds are covered below. Please check first which version you are working with, checking version.txt.**
+**v0.1.8-alpha and older builds use the Legacy Debug System, covered below. Please check first which version you are working with, checking version.txt.**
 
 ## 👋 Introduction
 
