@@ -60,6 +60,8 @@ v0.1.8-alpha and older builds use the Legacy Debug System (LDS), a debug system 
 
 Code could have bad optimization and not have much commentary.
 
+English variants of the game can be outdated, as the game is mainly and actively developed in the spanish variant.
+
 Currently, we are testing compiled Windows executables (`.exe`) and Linux binaries. **These are not tested in depth**, so if something goes wrong, please submit an issue and we'll look into it.
 
 If you are interested in debug features, please remember that **v0.1.9-alpha and newer versions use a completely new system for debugging**, and v0.1.8-alpha and older builds use LDS.
