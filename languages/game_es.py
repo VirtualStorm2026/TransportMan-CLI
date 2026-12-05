@@ -72,6 +72,26 @@ def play():
     
     
     # Checks the game version.
+    FILE_CHECK_VERSION=config.VERSION_SYSTEM
+    DEBUG_SYSTEM_VERSION=config.DEBUG_SYSTEM
+    REGISTERED_FILE_CHECK_VERSION="UVFv2"
+    REGISTERED_DEBUG_SYSTEM_VERSION="UDSv1"
+    
+    if FILE_CHECK_VERSION==REGISTERED_FILE_CHECK_VERSION:
+        pass
+    else:
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+        print("")
+        input("Presione alguna tecla para salir...")
+        sys.exit()
+    if DEBUG_SYSTEM_VERSION==REGISTERED_DEBUG_SYSTEM_VERSION:
+        pass
+    else:
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+        print("")
+        input("Presione alguna tecla para salir...")
+        sys.exit()
+    
     CURRENT_VERSION=config.REGISTERED_VERSION
     version_file = Path("version.txt")
     
@@ -146,7 +166,7 @@ def play():
         3: 20,
         4: 0
     }
-    versionIndex=5
+    versionIndex=6
     storedVersionIndex=0
     saveData = {}
     loadedSaveData = {}
@@ -159,12 +179,12 @@ def play():
     
     # Debug stuff
     debugNames = {
-        "rvldev-big2a",
-        "grand2",
-        "areYouOkay",
-        "insider2",
-        "hello.game",
-        "keepyoursecrets"
+        "rvldev-big2b",
+        "grand2x2",
+        "areYouOkayTwo",
+        "secondInsider2",
+        "return.hello.game",
+        "keepyoursecretsagain"
     }
 
     env_savedDefaultLanguage=config.DEFAULT_LANGUAGE
@@ -172,6 +192,7 @@ def play():
     env_ultraDebug=config.ENABLE_UDEBUG
     env_password=config.PASSWORD
     password=""
+    DKeys="ov3rH4uL4126"
     isDebugEnabled = False
     
     # Loops and functions
@@ -185,7 +206,7 @@ def play():
             
     # Load/Save data screen		
     def main_screen():
-        print("Bienvenido a Transport Manager v0.1.9-alpha!")
+        print("Bienvenido a Transport Manager!")
         print(" ")
         print("1. Crear partida")
         print("2. Cargar partida")
@@ -212,8 +233,12 @@ def play():
     if name in debugNames and env_debugIsEnabled==True:
         password=str(input("CONTRASEÑA... ").strip())
         if password==env_password:
-            isDebugEnabled=True
-            print("DEBUG activado.")
+            password2=str(input("Debug Key... ").strip())
+            if password2==DKeys:
+                isDebugEnabled=True
+                print("Debug activado.")
+            else:
+                pass
         else:
             pass
     elif name in debugNames and env_debugIsEnabled==False:
