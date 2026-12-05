@@ -146,7 +146,7 @@ def play():
         3: 20,
         4: 0
     }
-    versionIndex=4
+    versionIndex=5
     storedVersionIndex=0
     saveData = {}
     loadedSaveData = {}
