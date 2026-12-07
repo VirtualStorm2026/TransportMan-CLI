@@ -4,15 +4,37 @@
 
 ## 👋 Introduction
 
-TransportMan-CLI has two optional debug levels. Releases by default have debugging features by default, as they are disabled by default and are intended for development and testing, not regular gameplay. Debug options can display internal information and change game data, so use them carefully and keep a backup of your save files.
+TransportMan-CLI has various debugging systems. Releases by default have debugging features disabled, as they are intended for development and testing, not regular gameplay. Debug options can display internal information and change game data, so use them carefully and keep a backup of your save files.
 
-## 🪲 DEBUG
+# Upgraded Debug System (v0.2.0-alpha and newer builds)
+
+Upgraded Debug System will be an experimental revision of the debug system, which will be introduced in v0.2.0a. It will be a more secure debugging system.
+
+If you are using the source code, you can try this system now:
+
+1. Update the source code (explained on the [building guide](BUILDING.md))
+2. Go to `config.py`
+3. Set `ENABLE_EXPERIMENTAL_UDS` to `True`
+
+This will enable the UDS system and you'll be able to try the new debugging features.
+
+# Secure Debug System (v0.1.9-alpha and newer builds)
+
+Secure Debug System is a new system introduced in v0.1.9-alpha. It upgrades the old debugging system adding new and more advanced features, and a more secure way to turn it on to avoid accidentally enabling it.
+
+## SDS v2
+
+SDS v2 will be the next version of the Secure Debug System, which will be introduced on v0.2.0a. It will feature the Debug Key, an additional security method to enable debug features.
+
+## SDS v1 Features
+
+### 🪲 DEBUG
 
 `ENABLE_DEBUG` turns on the basic debug mode. It displays diagnostic information while the game runs, including the selected player name, language, and difficulty, as well as messages related to reading and writing save and high-score files. When active, the game also marks the main menu with `DEBUG Mode: active`.
 
 This setting alone does not unlock the test tools. Selecting option 3 in the game menu while UDEBUG is off displays a message that the menu is still locked.
 
-## 🐞 UDEBUG (ULTRA DEBUG)
+### 🐞 UDEBUG (ULTRA DEBUG)
 
 `ENABLE_UDEBUG` enables the advanced test tools, but it does not activate them by itself: `ENABLE_DEBUG` must also be enabled and the debug login must succeed.
 
@@ -20,7 +42,7 @@ UDEBUG unlocks the in-game test menu. It can add money or buses during a game. W
 
 These controls can produce unusual game states or affect saved data. Use a disposable save when testing.
 
-## 📃 How to enable debug mode
+### 📃 How to enable debug mode
 
 1. Get the game source code and open `config.py`.
 2. Set `ENABLE_DEBUG=True` to enable basic debug mode.

@@ -1,5 +1,6 @@
 import os
 import config
+import keys
 from languages import game_en, game_es
 
 modsDetected=False

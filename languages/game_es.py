@@ -8,6 +8,7 @@ import shutil
 import shlex
 import subprocess
 import random
+import keys
 from pathlib import Path
 
 # Whole game cycle, including save/load system, main menu and main game loop, for spanish language. This is the main game file.
@@ -71,11 +72,25 @@ def play():
             os.chdir(os.path.dirname(sys.executable))
     
     
-    # Checks the game version.
+    # Checks the game version, integrity and debug system.
     FILE_CHECK_VERSION=config.VERSION_SYSTEM
     DEBUG_SYSTEM_VERSION=config.DEBUG_SYSTEM
-    REGISTERED_FILE_CHECK_VERSION="UVFv2"
-    REGISTERED_DEBUG_SYSTEM_VERSION="UDSv1"
+    REGISTERED_FILE_CHECK_VERSION="UVFv1.5"
+    REGISTERED_DEBUG_SYSTEM_VERSION="SDSv2"
+
+    # Experimental features (not meant to be used by the public)
+
+    env_enableUDS=config.ENABLE_EXPERIMENTAL_UDS
+    env_UDSVersion=config.UDS_VERSION
+    REGISTERED_UDS_VERSION="UDSv1"
+
+    if env_enableUDS==True and env_UDSVersion==REGISTERED_UDS_VERSION:
+        pass
+    else:
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+        print("")
+        input("Presione alguna tecla para salir...")
+        sys.exit()
     
     if FILE_CHECK_VERSION==REGISTERED_FILE_CHECK_VERSION:
         pass
@@ -166,7 +181,8 @@ def play():
         3: 20,
         4: 0
     }
-    versionIndex=6
+
+    versionIndex=7
     storedVersionIndex=0
     saveData = {}
     loadedSaveData = {}
@@ -186,15 +202,46 @@ def play():
         "return.hello.game",
         "keepyoursecretsagain"
     }
-
     env_savedDefaultLanguage=config.DEFAULT_LANGUAGE
     env_debugIsEnabled=config.ENABLE_DEBUG
     env_ultraDebug=config.ENABLE_UDEBUG
     env_password=config.PASSWORD
     password=""
-    DKeys="ov3rH4uL4126"
     isDebugEnabled = False
-    
+
+    # Keys
+    DKeys="ov3rH4uL4126"
+
+    # Keys used for the experimental Ultra Debug System (UDS). These keys are used to validate the UDS and are not meant to be used by the public. These keys are stored in keys.py and are not meant to be modified. If you modify these keys, the game will not run. Only enable this if you know what you're doing.
+    storedDebugKey1=keys.DEBUGKEY1
+    storedDebugKey2=keys.DEBUGKEY2
+    storedDebugKey3=keys.DEBUGKEY3
+    registeredDebugKey1=32
+    registeredDebugKey2=12
+    registeredDebugKey3=128
+
+    # Upgraded Version Functions v2 integrity check.
+
+    if registeredDebugKey1==32 and registeredDebugKey2==12 and registeredDebugKey3==128:
+        pass
+    else:
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+        print("")
+        input("Presione alguna tecla para salir...")
+        sys.exit()
+
+    # Key validation for the experimental Ultra Debug System (UDS)
+
+    if env_enableUDS==True:
+
+        if (storedDebugKey1*registeredDebugKey1==2048) and (storedDebugKey2*registeredDebugKey2==288) and (storedDebugKey3*registeredDebugKey3==3072):
+            pass
+        else:
+            print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+            print("")
+            input("Presione alguna tecla para salir...")
+            sys.exit()
+
     # Loops and functions
     
     # Clear screen
