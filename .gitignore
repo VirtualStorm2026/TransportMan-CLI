@@ -8,6 +8,7 @@ CHANGELOG.md
 compiled/
 dist/
 highscores.json
+keys.py
 mods/
 save.json
 testing/

@@ -1,9 +1,23 @@
 import os
 import config
-import keys
+import argparse
 from languages import game_en, game_es
 
+try:
+    import keys
+except ImportError:
+    pass
+
+registeredVersion=config.REGISTERED_VERSION
 modsDetected=False
+
+parser = argparse.ArgumentParser(description="TransportMan-CLI")
+parser.add_argument("--version", action="store_true", help="Show the version of the game")
+args = parser.parse_args()
+
+if args.version:
+    print(registeredVersion)
+    exit()
 
 if config.ENABLE_MODS==True:
     try:

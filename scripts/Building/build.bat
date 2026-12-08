@@ -7,6 +7,10 @@ echo ============================
 echo TransportMan-CLI Build Script
 echo ============================
 echo.
+echo Checking game version...
+for /f "delims=" %%i in ('python main.py --version') do set "version=%%i"
+echo You are working on version: %version%
+echo.
 echo Checking if Python is installed...
 python --version >nul 2>&1
 if %errorlevel% neq 0 (

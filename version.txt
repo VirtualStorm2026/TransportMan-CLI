@@ -1,1 +1,1 @@
-registeredVersion=v0.2.0a
+v0.2.0a
