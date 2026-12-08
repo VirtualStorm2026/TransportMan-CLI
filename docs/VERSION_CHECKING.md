@@ -43,3 +43,13 @@ Introduced on `development dev_0.1.1-alpha`, it's the oldest version of BVC.
 
 ### Features
 - Checks for the `LICENSE` file existence to run.
+
+# Quick Summary
+
+| System | First version | Latest version | Features | Supported? |
+| :---: | :---: | :---: | :---: | :--- |
+| Upgraded Version Functions v1.5 | `v0.2.0a` | `v0.2.0a` | Key validation, version file presence check, version number check, LICENSE file presence check | ✅ Will be added on v0.2.0a |
+| Upgraded Version Functions v1 | `v0.1.9-alpha` | `v0.1.9-alpha` | Version file presence check, version number check, LICENSE presence check | ⚠️ Will be replaced by v1.5 on v0.2.0a |
+| Basic Version Checking v1.5 | `LBC_0.1.6-alpha` | `v0.1.8-alpha` | Version file presence check, LICENSE file presence check | ❌ Deprecated |
+| Basic Version Checking v1 | `VSC_0.1.4-alpha` | `VSC_0.1.4-alpha` | Version file precense check, LICENSE file presence check | ❌ Deprecated |
+| Basic Version Checking v0.5 | `development dev_0.1.1-alpha` | `BAT_0.1.3-alpha` | LICENSE file presence check | ❌ Deprecated |

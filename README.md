@@ -1,10 +1,31 @@
+# NEW WIKI
+If you want an up-to-date, easier, simple and quicker way to check the documentation, please check the [new wiki](https://github.com/VirtualStorm2026/TransportMan-CLI/wiki)! We recommend checking the Wiki, the README can be outdated and not be updated as frequent as the wiki.
+
 # 🚌 TransportMan-CLI
 A simple, Python-based command line game about managing a public transport business.
+
+# Table of Contents
+- [Introduction](#introduction)
+- [How to install](#️-how-to-install)
+   - [Dependencies](#-dependencies)
+   - [Installation](#-installation)
+- [Disclaimer](#️-development-stage)
+- [Additional information](#-additional-information)
+   - [Compiled executables](#-compiled-executables)
+   - [Development branch](#️-development-stage)
+- [Building the game](#️-building-the-game)
+- [Mod support](#-mod-support)
+- [Debug features](#-debug-features)
+   - [Legacy Debug System (LDS)](#legacy-debug-system)
+- [Notes](#️-notes)
+- [Credits](#credits)
+
+
 
 # 👋 Introduction
 Transport Manager CLI is a simple Python-based game where you manage your own public transport company. Buy, rent and sell buses, manage your money, among other mechanics. It's very simple to play.
 
-# ⬇️ How do I install it?
+# ⬇️ How to install
 ## 📦 Dependencies
 To run the game, you will need these in order to play:
 

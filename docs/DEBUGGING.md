@@ -22,9 +22,9 @@ This will enable the UDS system and you'll be able to try the new debugging feat
 
 Secure Debug System is a new system introduced in v0.1.9-alpha. It upgrades the old debugging system adding new and more advanced features, and a more secure way to turn it on to avoid accidentally enabling it.
 
-## SDS v2
+## SDS v1.5
 
-SDS v2 will be the next version of the Secure Debug System, which will be introduced on v0.2.0a. It will feature the Debug Key, an additional security method to enable debug features.
+SDS v1.5 will be the next version of the Secure Debug System, which will be introduced on v0.2.0a. It will feature the Debug Key, an additional security method to enable debug features.
 
 ## SDS v1 Features
 
@@ -74,3 +74,12 @@ Every version can have different valid debug names, and we compiled all into a l
 - `RVLDEV`
 - `rvldev-02`
 - `System`
+
+# Quick Summary
+
+| Debug System | First version | Latest version | Supported? |
+| :---: | :---: | :---: | :--- |
+| Upgraded Debug System v1 | `v0.2.0a` | `v0.2.0a` | ✅ Will be added in experimental stage on v0.2.0a |
+| Secure Debug System v1.5 | `v0.2.0a` | `v0.2.0a` | ✅ New version tha will be added on v0.2.0a |
+| Secure Debug System v1 | `v0.1.9-alpha` | `v0.1.9-alpha` | ⚠️ Will be replaced by v1.5 on v0.2.0a |
+| Legacy Debug System v1 | `development dev_0.1.1-alpha` | `v0.1.8-alpha` | ❌ Deprecated |
