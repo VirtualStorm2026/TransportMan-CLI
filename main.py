@@ -7,6 +7,8 @@ try:
     import keys
 except ImportError:
     pass
+except Exception as e:
+    pass
 
 registeredVersion=config.REGISTERED_VERSION
 modsDetected=False
