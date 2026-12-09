@@ -1,6 +1,9 @@
 # SUPPORT THE PROJECT
 **If you are doing forks or mods, please support our project by giving us credit. Thanks!**
 
+# THIS GUIDE MAY BE OUTDATED
+**This guide may be outdated. Please check the wiki for up-to-date information and documentation, available in the project page.**
+
 # 🎨 Mods in the game
 Welcome to this guide where we'll teach you how mods work, how to install them and how to make mods for the game.
 **We are not responsible for any damage or harm that may occur when executing mods.**

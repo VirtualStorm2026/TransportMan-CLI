@@ -181,6 +181,7 @@ def play():
         3: 20,
         4: 0
     }
+    busMenuContinueOption=0
 
     versionIndex=7
     storedVersionIndex=0
@@ -760,9 +761,40 @@ def play():
             print(f"Buses medianos: {busesM}")
             print(f"Buses largos: {busesL}")
             print(f"Ganancia este turno: {totalProfit}")
-            
-            exitKey(should_exit=0)
-            
+            print(f"Mantenimiento este turno: -{totalMaintenance}")
+            print(f"Saldo: {money}")
+            print("")
+            print("1. Vender 1 bus pequeño: +$1000")
+            print("2. Vender 1 bus mediano: +$3000")
+            print("3. Vender 1 bus grande: +$5000")
+            print("4. Atras")
+
+            busMenuOption = int(input("Selecciona una opcion: "))
+
+            if busMenuOption == 1 and busesS > 0:
+                money += 1000
+                busesS -= 1
+                applyChanges = True
+                print("Has vendido un bus pequeño!")
+                exitKey(should_exit=0)
+            elif busMenuOption == 2 and busesM > 0:
+                money += 3000
+                busesM -= 1
+                applyChanges = True
+                print("Has vendido un bus mediano!")
+                exitKey(should_exit=0)
+            elif busMenuOption == 3 and busesL > 0:
+                money += 5000
+                busesL -= 1
+                applyChanges = True
+                print("Has vendido un bus grande!")
+                exitKey(should_exit=0)
+            elif busMenuOption == 4:
+                pass
+            else:
+                print("Opcion invalida.")
+                exitKey(should_exit=0)
+
         elif continueOption == 2:
             print("1. Bus pequeño (50 personas): $2000")
             print("2. Bus mediano (80 personas): $5000")

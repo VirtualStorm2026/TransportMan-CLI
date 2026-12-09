@@ -8,6 +8,7 @@ import shutil
 import shlex
 import subprocess
 import random
+import keys
 from pathlib import Path
 
 # Whole game cycle, including the save/load system, main menu, and main game loop, in English.
@@ -71,7 +72,40 @@ def play():
             os.chdir(os.path.dirname(sys.executable))
     
     
-    # Checks the game version.
+    # Checks the game version, integrity, and debug system.
+    FILE_CHECK_VERSION=config.VERSION_SYSTEM
+    DEBUG_SYSTEM_VERSION=config.DEBUG_SYSTEM
+    REGISTERED_FILE_CHECK_VERSION="UVFv1.5"
+    REGISTERED_DEBUG_SYSTEM_VERSION="SDSv2"
+
+    # Experimental features (not intended for public use)
+    env_enableUDS=config.ENABLE_EXPERIMENTAL_UDS
+    env_UDSVersion=config.UDS_VERSION
+    REGISTERED_UDS_VERSION="UDSv1"
+
+    if env_enableUDS==True and env_UDSVersion==REGISTERED_UDS_VERSION:
+        pass
+    else:
+        print("The program failed an integrity check and cannot start in this state.")
+        print("")
+        input("Press Enter to exit...")
+        sys.exit()
+
+    if FILE_CHECK_VERSION==REGISTERED_FILE_CHECK_VERSION:
+        pass
+    else:
+        print("The program failed an integrity check and cannot start in this state.")
+        print("")
+        input("Press Enter to exit...")
+        sys.exit()
+    if DEBUG_SYSTEM_VERSION==REGISTERED_DEBUG_SYSTEM_VERSION:
+        pass
+    else:
+        print("The program failed an integrity check and cannot start in this state.")
+        print("")
+        input("Press Enter to exit...")
+        sys.exit()
+
     CURRENT_VERSION=config.REGISTERED_VERSION
     version_file = Path("version.txt")
     
@@ -84,7 +118,7 @@ def play():
         if file_version==CURRENT_VERSION:
             pass
         else:
-            print("The version in version.txt does not match the registered version. The files may have been modified. Please reinstall the game. Error VM01")
+            print("The version in version.txt does not match the registered version. This may be due to a modification. Please reinstall the game. Error VM01")
             input("Press Enter to exit...")
             sys.exit()
     else:
@@ -154,7 +188,7 @@ def play():
         3: 20,
         4: 0
     }
-    versionIndex=5
+    versionIndex=7
     storedVersionIndex=0
     saveData = {}
     loadedSaveData = {}
@@ -167,12 +201,12 @@ def play():
     
     # Debug stuff
     debugNames = {
-        "rvldev-big2a",
-        "grand2",
-        "areYouOkay",
-        "insider2",
-        "hello.game",
-        "keepyoursecrets"
+        "rvldev-big2b",
+        "grand2x2",
+        "areYouOkayTwo",
+        "secondInsider2",
+        "return.hello.game",
+        "keepyoursecretsagain"
     }
 
     env_savedDefaultLanguage=config.DEFAULT_LANGUAGE
@@ -181,6 +215,36 @@ def play():
     env_password=config.PASSWORD
     password=""
     isDebugEnabled = False
+
+    # Debug keys
+    DKeys="ov3rH4uL4126"
+
+    # Keys for the experimental Ultra Debug System (UDS). These values validate UDS and should not be modified.
+    storedDebugKey1=keys.DEBUGKEY1
+    storedDebugKey2=keys.DEBUGKEY2
+    storedDebugKey3=keys.DEBUGKEY3
+    registeredDebugKey1=32
+    registeredDebugKey2=12
+    registeredDebugKey3=128
+
+    # Upgraded version integrity check
+    if registeredDebugKey1==32 and registeredDebugKey2==12 and registeredDebugKey3==128:
+        pass
+    else:
+        print("The program failed an integrity check and cannot start in this state.")
+        print("")
+        input("Press Enter to exit...")
+        sys.exit()
+
+    # Validate keys for the experimental UDS
+    if env_enableUDS==True:
+        if (storedDebugKey1*registeredDebugKey1==2048) and (storedDebugKey2*registeredDebugKey2==288) and (storedDebugKey3*registeredDebugKey3==3072):
+            pass
+        else:
+            print("The program failed an integrity check and cannot start in this state.")
+            print("")
+            input("Press Enter to exit...")
+            sys.exit()
     
     # Loops and functions
     
@@ -193,7 +257,7 @@ def play():
             
     # Load/Save data screen		
     def main_screen():
-        print("Welcome to Transport Manager v0.1.9-alpha!")
+        print("Welcome to Transport Manager!")
         print(" ")
         print("1. Start a new game")
         print("2. Load game")
@@ -220,8 +284,12 @@ def play():
     if name in debugNames and env_debugIsEnabled==True:
         password=str(input("PASSWORD... ").strip())
         if password==env_password:
-            isDebugEnabled=True
-            print("DEBUG enabled.")
+            password2=str(input("Debug Key... ").strip())
+            if password2==DKeys:
+                isDebugEnabled=True
+                print("Debug enabled.")
+            else:
+                pass
         else:
             pass
     elif name in debugNames and env_debugIsEnabled==False:
@@ -696,9 +764,40 @@ def play():
             print(f"Medium buses: {busesM}")
             print(f"Large buses: {busesL}")
             print(f"Earnings this turn: {totalProfit}")
-            
-            exitKey(should_exit=0)
-            
+            print(f"Maintenance this turn: -{totalMaintenance}")
+            print(f"Balance: {money}")
+            print("")
+            print("1. Sell 1 small bus: +$1000")
+            print("2. Sell 1 medium bus: +$3000")
+            print("3. Sell 1 large bus: +$5000")
+            print("4. Back")
+
+            busMenuOption = int(input("Select an option: "))
+
+            if busMenuOption == 1 and busesS > 0:
+                money += 1000
+                busesS -= 1
+                applyChanges = True
+                print("You sold a small bus!")
+                exitKey(should_exit=0)
+            elif busMenuOption == 2 and busesM > 0:
+                money += 3000
+                busesM -= 1
+                applyChanges = True
+                print("You sold a medium bus!")
+                exitKey(should_exit=0)
+            elif busMenuOption == 3 and busesL > 0:
+                money += 5000
+                busesL -= 1
+                applyChanges = True
+                print("You sold a large bus!")
+                exitKey(should_exit=0)
+            elif busMenuOption == 4:
+                pass
+            else:
+                print("Invalid option.")
+                exitKey(should_exit=0)
+
         elif continueOption == 2:
             print("1. Small bus (50 passengers): $2000")
             print("2. Medium bus (80 passengers): $5000")
