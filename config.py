@@ -6,6 +6,13 @@ ENABLE_MODS=False # Enable mod support (experimental, default: False). WARNING: 
 LOAD_MOD_DIRECTLY=False # Default: False. If set to True, the game will load the mod directly without asking for confirmation. WARNING: This may cause unexpected behavior and may break the game. Only enable this if you know what you're doing.
 PASSWORD="BUDG3TC4TS" # Password for debug features. Default for v0.2.0a: "BUDG3TC4TS". Insert password when prompted to access debug features.
 
+# Game load order:
+# 1. Mods (if ENABLE_MODS is True and LOAD_MOD_DIRECTLY is True)
+# 2. Languages (if ENABLE_MODS is False or LOAD_MOD_DIRECTLY is False
+# 3. If none is present, run the game instead without any language or mod.
+
+# Mods and languages are not required to run. They are simply optional features that can be used to enhance the game experience. If no mods or languages are present, the game will run without any additional features.
+
 # Debug and Integrity checking systems that the current version uses.
 
 DEBUG_SYSTEM="SDSv2" # Check the documentation to know more about this system.

@@ -52,7 +52,19 @@ if /i "%includeDocs%"=="y" (
 ) else (
     echo Skipping documentation inclusion.
 )
-
+rem Asks the user if wants to keep the build/ folder, deleting it if no.
+set /p keepBuild=Do you want to keep the build/ folder? Recommended to build the game faster in the future. (y/n):
+if /i "%keepBuild%"=="n" (
+    echo Deleting build/ folder...
+    rd /s /q build
+    if %errorlevel% neq 0 (
+        echo Failed to delete build/ folder. Please check the folder and try again.
+        pause & exit /b 1
+    )
+    echo build/ folder deleted successfully.
+) else (
+    echo Keeping build/ folder.
+)
 echo Finishing...
 rem Copies version.txt, LICENSE, and README.md to the dist folder.
 copy version.txt dist\version.txt
