@@ -85,11 +85,13 @@ def play():
 
     if env_enableUDS==True and env_UDSVersion==REGISTERED_UDS_VERSION:
         pass
-    else:
+    elif env_enableUDS==True and env_UDSVersion!=REGISTERED_UDS_VERSION:
         print("The program failed an integrity check and cannot start in this state.")
         print("")
         input("Press Enter to exit...")
         sys.exit()
+    else:
+        pass
 
     if FILE_CHECK_VERSION==REGISTERED_FILE_CHECK_VERSION:
         pass

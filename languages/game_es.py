@@ -86,23 +86,25 @@ def play():
 
     if env_enableUDS==True and env_UDSVersion==REGISTERED_UDS_VERSION:
         pass
-    else:
-        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+    elif env_enableUDS==True and env_UDSVersion!=REGISTERED_UDS_VERSION:
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado. (3)")
         print("")
         input("Presione alguna tecla para salir...")
         sys.exit()
+    else:
+        pass
     
     if FILE_CHECK_VERSION==REGISTERED_FILE_CHECK_VERSION:
         pass
     else:
-        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado. (2)")
         print("")
         input("Presione alguna tecla para salir...")
         sys.exit()
     if DEBUG_SYSTEM_VERSION==REGISTERED_DEBUG_SYSTEM_VERSION:
         pass
     else:
-        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado.")
+        print("El programa ha encontrado un fallo de comparacion y no iniciara en este estado. (1)")
         print("")
         input("Presione alguna tecla para salir...")
         sys.exit()
