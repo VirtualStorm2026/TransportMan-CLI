@@ -1,6 +1,9 @@
 # SUPPORT THE PROJECT
 **If you are doing forks or mods, please support our project by giving us credit. Thanks!**
 
+# THIS GUIDE MAY BE OUTDATED
+**This guide may be outdated. Please check the wiki for up-to-date information and documentation, now available on the project page.**
+
 # 🔨 BUILDING THE SOURCE CODE
 
 Welcome to this quick guide where you will learn how to compile the game from the source code.

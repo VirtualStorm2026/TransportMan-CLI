@@ -5,14 +5,14 @@
 Welcome to this guide where we'll teach you how mods work, how to install them and how to make mods for the game.
 **We are not responsible for any damage or harm that may occur when executing mods.**
 **PLEASE get your mods from a trusted source.**
-**Mod support is featured and available since `v0.1.9-alpha`.**
+**`v0.1.8-alpha` and older builds do not support mods. Mod support is featured since `v0.1.9-alpha`.**
 
 ## 📝 Getting Started
-By now, you'll have to compile the game by yourself to enable mod support. We'll soon add pre-made binaries with mod support enabled by default.
+You'll have to compile the game to enable mod support.
+**v0.2.0a and above:**
+By default, if a mod is detected, the mod option will be shown in the main menu. This behaviour can be changed modifying `LOAD_MOD_DIRECTLY`.
 **v0.1.9-alpha and below:**
 The mod will skip the main menu, loading directly.
-**v0.2.0a and above:**
-If a mod is detected, the mod option will be shown in the main menu or load directly. This behaviour can be changed modifying `LOAD_MOD_DIRECTLY`.
 
 ## ⬇️ Installing mods
 To install mods, you must get them from a trusted source. Once you get them, follow these steps:
@@ -41,4 +41,5 @@ Your mod must match the following structure:
 The main script will search for the `play()` function and run it. Anything that's outside the `play()` function will not run. If it doesn't find `play()`, it will not run and the game will crash.
 
 ## 🔧 Troubleshooting
+
 If your mod doesn't load or gives an error, be sure that `ENABLE_MODS` is set to `True` in `config.py`, add your main mod code inside the `play()` function mentioned earlier, that the mod its inside the `mods` folder and you made the blank `__init__.py` file inside the `mods` folder. Without these, the mod will not work or directly not be detected.

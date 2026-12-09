@@ -1,3 +1,6 @@
+# THIS GUIDE MAY BE OUTDATED
+**This guide may be outdated. Please check the wiki, which contains up-to-date information and documentation. Now available in the project page.**
+
 # Version Checking
 
 # 👋 Introduction

@@ -1,3 +1,6 @@
+# THIS GUIDE MAY BE OUTDATED
+**This guide may be outdated. Please check the wiki for up-to-date information and documentation, now available on the project page.**
+
 # 🪲 Debug features
 
 **v0.1.8-alpha and older builds use the Legacy Debug System, covered below. Please check first which version you are working with, checking version.txt.**
