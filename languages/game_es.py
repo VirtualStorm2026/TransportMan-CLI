@@ -430,6 +430,7 @@ def play():
                                         initialTurns = diffTurnList.get(seleccion)
                                         currentDiff = diffList.get(seleccion)
                                         money = 10000
+                                        score = 0
                                         busesS = 0
                                         busesM = 0
                                         busesL = 0
@@ -443,6 +444,7 @@ def play():
                                         initialTurns = diffTurnList.get(seleccion)
                                         currentDiff = diffList.get(seleccion)
                                         money = 10000
+                                        score = 0
                                         busesS = 0
                                         busesM = 0
                                         busesL = 0
@@ -456,6 +458,7 @@ def play():
                                         initialTurns = diffTurnList.get(seleccion)
                                         currentDiff = diffList.get(seleccion)
                                         money = 10000
+                                        score = 0
                                         busesS = 0
                                         busesM = 0
                                         busesL = 0
@@ -469,6 +472,7 @@ def play():
                                         initialTurns = diffTurnList.get(seleccion)
                                         currentDiff = diffList.get(seleccion)
                                         money = 10000
+                                        score = 0
                                         busesS = 0
                                         busesM = 0
                                         busesL = 0
@@ -888,7 +892,7 @@ def play():
                     with open("save.json", "w", encoding = "utf-8") as saveFile:
                         if isDebugEnabled==True:
                             print("DEBUG: save.json opened.")
-                        saveData[name] = seleccion, availableTurns, initialTurns, currentDiff, money, busesS, busesM, busesL, isInfiniteMode, versionIndex
+                        saveData[name] = seleccion, availableTurns, initialTurns, currentDiff, money, busesS, busesM, busesL, isInfiniteMode, versionIndex, score
                         json.dump(saveData, saveFile, indent = 4)
                         print("Guardado!")
                         exitKey()
